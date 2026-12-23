@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>math · Tern</title>
-<meta name="description" content="The math module has the floating-point functions: square root, rounding, logarithms and exponentials, powers, trigonometry, and pi, and popcount for bits.…">
+<meta name="description" content="The math module has the floating-point functions: square root, rounding, logarithms and exponentials, powers, trigonometry, and pi, popcount for bits, and…">
 <meta property="og:title" content="math · Tern">
-<meta property="og:description" content="The math module has the floating-point functions: square root, rounding, logarithms and exponentials, powers, trigonometry, and pi, and popcount for bits.…">
+<meta property="og:description" content="The math module has the floating-point functions: square root, rounding, logarithms and exponentials, powers, trigonometry, and pi, popcount for bits, and…">
 <meta property="og:url" content="https://ternlang.dev/docs/std/math.html">
 <meta property="og:image" content="https://ternlang.dev/og.png">
 <meta property="og:site_name" content="Tern">
@@ -27,7 +27,7 @@
 <main>
 <article>
 <h1 id="math"><a class="anchor" href="#math" aria-hidden="true">#</a>math</h1>
-<p>The <code>math</code> module has the floating-point functions: square root, rounding, logarithms and exponentials, powers, trigonometry, and pi, and <code>popcount</code> for bits. Every float function takes and returns <code>float</code>; this page shows how to get an <code>int</code> back out, and what happens at the edges (negative square roots, logarithms of zero, halfway rounding).</p>
+<p>The <code>math</code> module has the floating-point functions: square root, rounding, logarithms and exponentials, powers, trigonometry, and pi, <code>popcount</code> for bits, and <code>bits</code> for a float's own. Every float function takes and returns <code>float</code>; this page shows how to get an <code>int</code> back out, and what happens at the edges (negative square roots, logarithms of zero, halfway rounding).</p>
 <div class="block code"><button class="copy" aria-label="Copy code">Copy</button><pre><code><span class="k">import</span> math
 
 <span class="k">fn</span> <span class="f">main</span>():
@@ -111,6 +111,20 @@ false true</code></pre></div>
 <span class="k">fn</span> <span class="f">main</span>():
     <span class="f">print</span>(math.<span class="f">popcount</span>(0b1011), math.<span class="f">popcount</span>(<span class="o">-</span><span class="n">1</span>), math.<span class="f">popcount</span>(0xF0 ^ 0x3C))</code></pre></div>
 <div class="block out"><div class="label">Output</div><pre><code>3 64 4</code></pre></div>
+<h2 id="bits-from_bits"><a class="anchor" href="#bits-from_bits" aria-hidden="true">#</a>bits, from_bits</h2>
+<div class="block code"><button class="copy" aria-label="Copy code">Copy</button><pre><code><span class="k">fn</span> <span class="f">bits</span>(x: <span class="t">float</span>) <span class="t">int</span>
+<span class="k">fn</span> <span class="f">from_bits</span>(n: <span class="t">int</span>) <span class="t">float</span></code></pre></div>
+<p>A float's 64 bits as an <code>int</code>, unchanged (IEEE 754: sign, 11 bits of exponent, 52 of fraction), and the way back. For file formats and hashes that work on the bits, and for telling <code>-0.0</code> from <code>0.0</code>. <code>int(x)</code> is a different thing: it converts the number.</p>
+<div class="block code"><button class="copy" aria-label="Copy code">Copy</button><pre><code><span class="k">import</span> math
+
+<span class="k">fn</span> <span class="f">main</span>():
+    n <span class="o">=</span> math.<span class="f">bits</span>(<span class="n">1.0</span>)
+    <span class="f">print</span>(n <span class="o">&gt;</span><span class="o">&gt;</span> <span class="n">52</span>, n <span class="o">&amp;</span> 0xFFFFFFFFFFFFF)
+    <span class="f">print</span>(math.<span class="f">from_bits</span>(n), math.<span class="f">from_bits</span>(n <span class="o">+</span> <span class="n">1</span>) <span class="o">&gt;</span> <span class="n">1.0</span>)
+    <span class="f">print</span>(math.<span class="f">bits</span>(<span class="o">-</span><span class="n">0.0</span>) <span class="o">&lt;</span> <span class="n">0</span>, math.<span class="f">bits</span>(<span class="n">0.0</span>))</code></pre></div>
+<div class="block out"><div class="label">Output</div><pre><code>1023 0
+1.0 true
+true 0</code></pre></div>
 <h2 id="a-complete-example"><a class="anchor" href="#a-complete-example" aria-hidden="true">#</a>A complete example</h2>
 <p>Summary statistics for a list of readings, and the approximate distance between two points on Earth (the equirectangular approximation, accurate to well under 1% at city scale):</p>
 <div class="block code"><button class="copy" aria-label="Copy code">Copy</button><pre><code><span class="k">import</span> math
@@ -150,7 +164,7 @@ rounded up to 50: 350 km</code></pre></div>
 <div class="pn"><a class="prev" href="../std/fmt.html"><span>Previous</span>fmt</a><a class="next" href="../std/random.html"><span>Next</span>random</a></div>
 <footer>Source: <code>docs/std/math.md</code>. Every example on this page is compiled and run by <code>tern x test docs</code>.</footer>
 </main>
-<nav class="toc" aria-label="On this page"><div class="sec">On this page</div><ul><li class="l2"><a href="#sqrt">sqrt</a></li><li class="l2"><a href="#pow">pow</a></li><li class="l2"><a href="#floor">floor</a></li><li class="l2"><a href="#ceil">ceil</a></li><li class="l2"><a href="#round">round</a></li><li class="l2"><a href="#log">log</a></li><li class="l2"><a href="#exp">exp</a></li><li class="l2"><a href="#sin">sin</a></li><li class="l2"><a href="#cos">cos</a></li><li class="l2"><a href="#tan">tan</a></li><li class="l2"><a href="#pi">pi</a></li><li class="l2"><a href="#popcount">popcount</a></li><li class="l2"><a href="#a-complete-example">A complete example</a></li></ul></nav>
+<nav class="toc" aria-label="On this page"><div class="sec">On this page</div><ul><li class="l2"><a href="#sqrt">sqrt</a></li><li class="l2"><a href="#pow">pow</a></li><li class="l2"><a href="#floor">floor</a></li><li class="l2"><a href="#ceil">ceil</a></li><li class="l2"><a href="#round">round</a></li><li class="l2"><a href="#log">log</a></li><li class="l2"><a href="#exp">exp</a></li><li class="l2"><a href="#sin">sin</a></li><li class="l2"><a href="#cos">cos</a></li><li class="l2"><a href="#tan">tan</a></li><li class="l2"><a href="#pi">pi</a></li><li class="l2"><a href="#popcount">popcount</a></li><li class="l2"><a href="#bits-from_bits">bits, from_bits</a></li><li class="l2"><a href="#a-complete-example">A complete example</a></li></ul></nav>
 </div>
 <script>window.TERN_ROOT="../";</script>
 <script src="../search.js"></script>

@@ -2653,17 +2653,17 @@ xs = [1,2]</code></pre></div>
 <h3 id="word-needs-a-quoted-file-or-library-name"><a class="anchor" href="#word-needs-a-quoted-file-or-library-name" aria-hidden="true">#</a><code>WORD</code> needs a quoted file or library name</h3>
 <p>After the header, an <code>extern</code> line may name C files to compile (<code>source "impl.c"</code>) and libraries to link (<code>link "m"</code>), each in quotes.</p>
 <div class="block bad"><div class="label">Does not compile</div><button class="copy" aria-label="Copy code">Copy</button><pre><code><span class="k">extern</span> <span class="s">"math.h"</span> link m:
-    <span class="k">fn</span> <span class="f">cbrt</span>(x: <span class="t">float</span>) <span class="t">float</span>
+    <span class="k">fn</span> <span class="f">hypot</span>(x: <span class="t">float</span>, y: <span class="t">float</span>) <span class="t">float</span>
 
 <span class="k">fn</span> <span class="f">main</span>():
     <span class="k">pass</span></code></pre></div>
 <div class="block err"><div class="label">Compiler output</div><pre><code>1: error: `link` needs a quoted file or library name</code></pre></div>
 <div class="block code"><button class="copy" aria-label="Copy code">Copy</button><pre><code><span class="k">extern</span> <span class="s">"math.h"</span> link <span class="s">"m"</span>:
-    <span class="k">fn</span> <span class="f">cbrt</span>(x: <span class="t">float</span>) <span class="t">float</span>
+    <span class="k">fn</span> <span class="f">hypot</span>(x: <span class="t">float</span>, y: <span class="t">float</span>) <span class="t">float</span>
 
 <span class="k">fn</span> <span class="f">main</span>():
-    <span class="f">print</span>(<span class="f">cbrt</span>(<span class="n">27.0</span>))</code></pre></div>
-<div class="block out"><div class="label">Output</div><pre><code>3.0</code></pre></div>
+    <span class="f">print</span>(<span class="f">hypot</span>(<span class="n">3.0</span>, <span class="n">4.0</span>))</code></pre></div>
+<div class="block out"><div class="label">Output</div><pre><code>5.0</code></pre></div>
 <h3 id="exported-name-cant-take-mut-or-take-parameters-c-passes-plain-values"><a class="anchor" href="#exported-name-cant-take-mut-or-take-parameters-c-passes-plain-values" aria-hidden="true">#</a>exported <code>NAME</code> can't take <code>mut</code> or <code>take</code> parameters (C passes plain values)</h3>
 <p>An exported function is called from C or JavaScript, which pass plain values in and get one value out. Return the result instead.</p>
 <div class="block bad"><div class="label">Does not compile</div><button class="copy" aria-label="Copy code">Copy</button><pre><code><span class="k">export</span> <span class="k">fn</span> <span class="f">double_all</span>(xs: <span class="k">mut</span> [<span class="t">int</span>]):

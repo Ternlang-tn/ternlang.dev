@@ -165,7 +165,7 @@ tern new --list<span class="c">                  # the templates</span></code></
 tern add csv<span class="c">                 # the newest vX.Y.Z tag of the indexed repository; or csv@v1.2.0</span>
 tern add geo https://github.com/someone/geo<span class="c">    # any git repository, not only indexed ones</span>
 tern remove csv</code></pre></div>
-<p><code>tern add</code> looks the name up in the package index (<code>index/packages/NAME.txt</code> in the Tern checkout, or <code>$TERN_INDEX</code>: a directory or a git URL; see <code>index/README.md</code>), picks the newest release tag (the default branch's commit if there are none), and runs <code>tern get</code> for it. A name that is already built in (<code>roost</code>, <code>pg</code>, <code>json</code>, ...) needs no adding, and <code>tern add</code> says so. A package's <code>*_test.tn</code> files are never part of it.</p>
+<p><code>tern add</code> looks the name up in the package index (<code>index/packages/NAME.txt</code> in the Tern checkout, or <code>$TERN_INDEX</code>: a directory or a git URL; see <code>index/README.md</code>), picks the newest release tag (the default branch's commit if there are none), and runs <code>tern get</code> for it. A name that is already built in (<code>sqlite</code>, <code>redis</code>) needs no adding, and <code>tern add</code> says so. A package's <code>*_test.tn</code> files are never part of it.</p>
 <p>A project lists the packages it uses in a <code>tern.mod</code> file at its root, one per line:</p>
 <div class="block code"><button class="copy" aria-label="Copy code">Copy</button><pre><code># name = git-url@version   (a tag, branch, or commit)
 csv = https://github.com/someone/tern-csv@v1.2.0</code></pre></div>
