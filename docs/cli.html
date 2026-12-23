@@ -35,6 +35,10 @@ tern check hello.tn<span class="c">          # type and safety checks only</span
 tern test<span class="c">                    # run the tests in *_test.tn files</span>
 tern fmt<span class="c">                     # format every .tn file below this directory</span></code></pre></div>
 <h2 id="installing"><a class="anchor" href="#installing" aria-hidden="true">#</a>Installing</h2>
+<p>The released <code>tern</code>, for macOS and Linux, then for <a href="guides/windows.html">Windows</a> (in PowerShell):</p>
+<div class="block code"><button class="copy" aria-label="Copy code">Copy</button><pre><code><span class="k">curl</span> -fsSL https://ternlang.dev/install.sh | sh</code></pre></div>
+<div class="block code"><button class="copy" aria-label="Copy code">Copy</button><pre><code>irm https://ternlang.dev/install.ps1 | iex</code></pre></div>
+<p>To build it from a checkout:</p>
 <p><code>tern</code> is written in Tern (<code>compiler/</code>). <code>./install.sh</code> builds it into <code>bin/tern</code> and links it into <code>~/.local/bin</code>. It builds the compiler with the previous <code>bin/tern</code>; on a fresh checkout (or when <code>bin/tern</code> is too old) it first compiles <code>bootstrap/ternc.c</code>, the compiler emitted as one C file, with <code>cc</code> (see <code>bootstrap/README.md</code>).</p>
 <p><code>tern</code> needs clang to build anything (on macOS, <code>xcode-select --install</code>). Run it from anywhere; it finds the standard library and runtime next to itself. Every target (<code>--target wasm</code>, <code>linux</code>, <code>ios</code>, <code>android</code>, ...) is handled by <code>tern</code> itself; see <a href="#targets">Targets</a> for the toolchains they need.</p>
 <h2 id="commands"><a class="anchor" href="#commands" aria-hidden="true">#</a>Commands</h2>
