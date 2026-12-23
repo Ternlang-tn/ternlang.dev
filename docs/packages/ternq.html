@@ -29,10 +29,10 @@
 <h1 id="ternq"><a class="anchor" href="#ternq" aria-hidden="true">#</a>ternq</h1>
 <p>The <code>ternq</code> package is a durable message queue: a small server you run, and the client for it. Use it to hand work to other processes or machines (sending email, resizing images, webhooks) and keep that work through crashes and restarts. Within one program, <a href="../std/task.md">channels</a> are simpler.</p>
 <h2 id="quick-start"><a class="anchor" href="#quick-start" aria-hidden="true">#</a>Quick start</h2>
-<div class="block code"><button class="copy" aria-label="Copy code">Copy</button><pre><code>tern add ternq https://github.com/Ternlang-tn/ternq.git
+<div class="block code"><button class="copy" aria-label="Copy code">Copy</button><pre><code>tern add ternq
 tern build deps/ternq/server/main.tn -o ternq
 <span class="k">./ternq</span> --port 7070 --data ./qdata</code></pre></div>
-<p>(With Tern 0.0.11 and later, <code>tern add ternq</code> is enough.) The server is one binary, for macOS and Linux. A program that publishes:</p>
+<p>(Before Tern 0.0.11: <code>tern add ternq https://github.com/Ternlang-tn/ternq.git</code>.) The server is one binary, for macOS and Linux. A program that publishes:</p>
 <div class="block code"><div class="label">Compiles (not run here)</div><button class="copy" aria-label="Copy code">Copy</button><pre><code><span class="k">import</span> ternq
 
 <span class="k">fn</span> <span class="f">main</span>():
