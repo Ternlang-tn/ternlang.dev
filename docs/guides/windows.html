@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows · Tern</title>
+<meta name="description" content="tern build app.tn --target windows makes app.exe: one 64-bit file that needs nothing installed, with tasks, the HTTP server and client, TLS, SQLite and…">
+<meta property="og:title" content="Windows · Tern">
+<meta property="og:description" content="tern build app.tn --target windows makes app.exe: one 64-bit file that needs nothing installed, with tasks, the HTTP server and client, TLS, SQLite and…">
+<meta property="og:url" content="https://ternlang.dev/docs/guides/windows.html">
+<meta property="og:image" content="https://ternlang.dev/og.png">
+<meta property="og:site_name" content="Tern">
+<link rel="canonical" href="https://ternlang.dev/docs/guides/windows.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('tern-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <button class="menu" aria-label="Menu">&#9776;</button>
+  <a class="brand" href="../../index.html">Tern</a>
+  <div class="search"><input type="search" placeholder="Search the docs  ( / )" aria-label="Search"><div class="results" hidden></div></div>
+  <button class="theme" aria-label="Toggle dark mode">&#9680;</button>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Documentation"><ul><li><a href="../index.html">Tern</a></li></ul><div class="sec">Tour of Tern</div><ul><li><a href="../tour/01-getting-started.html">1. Getting started</a></li><li><a href="../tour/02-values-and-types.html">2. Values and types</a></li><li><a href="../tour/03-control-flow.html">3. Control flow</a></li><li><a href="../tour/04-functions.html">4. Functions</a></li><li><a href="../tour/05-structs.html">5. Structs</a></li><li><a href="../tour/06-arrays-and-maps.html">6. Arrays and maps</a></li><li><a href="../tour/07-strings.html">7. Strings</a></li><li><a href="../tour/08-enums-and-match.html">8. Enums and match</a></li><li><a href="../tour/09-values-and-mut.html">9. Values, mut, and &amp;</a></li><li><a href="../tour/10-closures.html">10. Functions as values</a></li><li><a href="../tour/11-parallelism.html">11. Parallelism</a></li><li><a href="../tour/12-modules.html">12. Modules and packages</a></li><li><a href="../tour/13-next-steps.html">13. Where to go next</a></li></ul><div class="sec">Guides</div><ul><li><a href="../guides/coming-from.html">Coming from Python, Go, Rust, or JavaScript</a></li><li><a href="../guides/web-apps.html">Building web apps</a></li><li><a href="../guides/openapi-clients.html">Clients for other APIs (OpenAPI)</a></li><li><a href="../guides/publishing-packages.html">Writing and publishing a package</a></li><li><a href="../guides/parallelism.html">Parallel programming</a></li><li><a href="../guides/memory.html">How memory works</a></li><li><a href="../guides/performance.html">Performance tips</a></li><li><a href="../guides/c-interop.html">Calling C, and Tern as a library</a></li><li><a href="../guides/wasm.html">WebAssembly and JavaScript</a></li><li><a href="../guides/mobile.html">iOS and Android</a></li><li><a href="../guides/windows.html" class="cur" aria-current="page">Windows</a></li><li><a href="../guides/cookbook.html">Cookbook</a></li></ul><div class="sec">Standard library</div><ul><li><a href="../std/index.html">Overview</a></li><li><a href="../std/fmt.html">fmt</a></li><li><a href="../std/math.html">math</a></li><li><a href="../std/random.html">random</a></li><li><a href="../std/time.html">time</a></li><li><a href="../std/os.html">os</a></li><li><a href="../std/fs.html">fs</a></li><li><a href="../std/path.html">path</a></li><li><a href="../std/flag.html">flag</a></li><li><a href="../std/term.html">term</a></li><li><a href="../std/url.html">url</a></li><li><a href="../std/toml.html">toml</a></li><li><a href="../std/binary.html">binary</a></li><li><a href="../std/heap.html">heap</a></li><li><a href="../std/pqueue.html">pqueue</a></li><li><a href="../std/deque.html">deque</a></li><li><a href="../std/bitset.html">bitset</a></li><li><a href="../std/json.html">json</a></li><li><a href="../std/re.html">re</a></li><li><a href="../std/simd.html">simd</a></li><li><a href="../std/http.html">http</a></li><li><a href="../std/crypto.html">crypto</a></li><li><a href="../std/compress.html">compress</a></li><li><a href="../std/tls.html">tls</a></li><li><a href="../std/log.html">log</a></li><li><a href="../std/html.html">html</a></li><li><a href="../std/csv.html">csv</a></li><li><a href="../std/sql.html">sql</a></li></ul><div class="sec">Packages</div><ul><li><a href="../packages/index.html">Overview</a></li><li><a href="../packages/roost.html">roost</a></li><li><a href="../packages/sqlite.html">sqlite</a></li><li><a href="../packages/pg.html">pg</a></li><li><a href="../packages/redis.html">redis</a></li><li><a href="../packages/migrate.html">migrate</a></li><li><a href="../packages/sqlgen.html">sqlgen</a></li><li><a href="../packages/auth.html">auth</a></li><li><a href="../packages/openapi.html">openapi</a></li><li><a href="../packages/sentry.html">sentry</a></li></ul><div class="sec">Reference</div><ul><li><a href="../reference.html">Language reference</a></li><li><a href="../builtins.html">Builtin functions</a></li><li><a href="../grammar.html">Grammar</a></li><li><a href="../errors.html">Compiler errors</a></li><li><a href="../cli.html">Command line</a></li></ul></nav>
+<main>
+<article>
+<h1 id="windows"><a class="anchor" href="#windows" aria-hidden="true">#</a>Windows</h1>
+<p><code>tern build app.tn --target windows</code> makes <code>app.exe</code>: one 64-bit file that needs nothing installed, with tasks, the HTTP server and client, TLS, SQLite and subprocesses as on Linux and macOS. This guide covers the toolchain, what to know about paths, processes and signals there, and what is missing.</p>
+<p>You build it from macOS or Linux. The <code>tern</code> command itself doesn't run on Windows yet.</p>
+<blockquote><p>New: the target passes Tern's own tests under <a href="https://www.winehq.org">Wine</a>, but has had little use on real Windows machines so far. Please report what breaks.</p></blockquote>
+<h2 id="installing-the-toolchain"><a class="anchor" href="#installing-the-toolchain" aria-hidden="true">#</a>Installing the toolchain</h2>
+<p>Tern compiles to C, so it needs a C compiler for Windows: <a href="https://github.com/mstorsjo/llvm-mingw/releases">llvm-mingw</a>. Unpack the archive for your machine (the <code>ucrt</code> one), then put its <code>bin</code> directory on <code>PATH</code> or point <code>LLVM_MINGW_PATH</code> at the directory you unpacked.</p>
+<div class="block code"><button class="copy" aria-label="Copy code">Copy</button><pre><code>export LLVM_MINGW_PATH=$HOME/llvm-mingw
+tern build app.tn --target windows -o app.exe
+tern run app.tn --target windows<span class="c">              # through Wine, if it's installed</span>
+tern build lib.tn --shared --target windows<span class="c">   # a DLL and its C header</span></code></pre></div>
+<p><code>import tls</code> and <code>import sqlite</code> each compile a pinned library (aws-lc, SQLite) into the build cache the first time, which needs the network and takes from a few seconds to a minute.</p>
+<p>Programs need Windows 10 or later on x86-64 (on Arm, Windows runs them through its emulation).</p>
+<h2 id="paths"><a class="anchor" href="#paths" aria-hidden="true">#</a>Paths</h2>
+<p>Every function takes <code>/</code> and <code>\</code>, and gives back <code>/</code>: <code>fs.temp_dir</code>, <code>os.cwd</code> and the like return <code>C:/Users/...</code>. Windows' own calls accept that. The <a href="../std/path.html">path</a> module knows drives and network shares:</p>
+<div class="block code"><button class="copy" aria-label="Copy code">Copy</button><pre><code><span class="k">import</span> os
+<span class="k">import</span> path
+
+<span class="k">fn</span> <span class="f">main</span>():
+    <span class="k">if</span> os.<span class="f">name</span>() <span class="o">==</span> <span class="s">"windows"</span>:
+        <span class="f">print</span>(path.<span class="f">join</span>(<span class="s">"C:\\data"</span>, <span class="s">"..\\logs"</span>), path.<span class="f">is_abs</span>(<span class="s">"D:/x"</span>))     <span class="c"># C:/logs true</span>
+    <span class="f">print</span>(path.<span class="f">join</span>(<span class="s">"data"</span>, <span class="s">"../logs"</span>))</code></pre></div>
+<div class="block out"><div class="label">Output</div><pre><code>logs</code></pre></div>
+<p>Names are UTF-8, and paths may be longer than 260 characters. Text files are read and written byte for byte: no <code>\n</code> is turned into <code>\r\n</code>. <code>fs.chmod</code> can only make a file read-only or writable.</p>
+<h2 id="processes-and-signals"><a class="anchor" href="#processes-and-signals" aria-hidden="true">#</a>Processes and signals</h2>
+<p><code>os.run</code> and <code>os.spawn</code> start programs, not shell commands, and quote each argument so that the program reads it back unchanged. <code>.bat</code> and <code>.cmd</code> files have quoting rules of their own; don't pass them text you don't trust.</p>
+<div class="table"><table><thead><tr><th></th><th>On Windows</th></tr></thead><tbody><tr><td><code>os.wait_signal()</code>, <code>roost.serve</code> stopping</td><td><code>SIGINT</code> for Ctrl-C and Ctrl-Break; <code>SIGTERM</code> when the console closes, or the user logs off or shuts down (Windows allows a few seconds)</td></tr><tr><td><code>p.kill(15)</code>, <code>p.kill(2)</code></td><td>a Ctrl-Break for the child and what it started: it can finish its work. Ends them at once if they aren't on this program's console</td></tr><tr><td><code>p.kill(9)</code>, other signals</td><td>ends the child and what it started</td></tr></tbody></table></div>
+<p>An exit status is a program's own; one ended by a signal gives 128 + the signal, as elsewhere.</p>
+<h2 id="tls"><a class="anchor" href="#tls" aria-hidden="true">#</a>TLS</h2>
+<p>Trusted roots come from Windows' certificate store. <code>SSL_CERT_FILE</code> and <code>tls.trust</code> work as <a href="../std/tls.html">elsewhere</a>. aws-lc is built without its assembly here, so bulk encryption is several times slower than on Linux; put a proxy in front of a busy HTTPS server.</p>
+<h2 id="whats-missing"><a class="anchor" href="#whats-missing" aria-hidden="true">#</a>What's missing</h2>
+<ul><li><code>tern</code> itself on Windows, and an Arm64 target.</li><li>Running as a Windows service (<code>os.wait_signal</code> doesn't see the service manager's stop).</li><li><code>pg</code> and <code>redis</code> over a Unix socket: use TCP.</li></ul>
+</article>
+<div class="pn"><a class="prev" href="../guides/mobile.html"><span>Previous</span>iOS and Android</a><a class="next" href="../guides/cookbook.html"><span>Next</span>Cookbook</a></div>
+<footer>Source: <code>docs/guides/windows.md</code>. Every example on this page is compiled and run by <code>tern x test docs</code>.</footer>
+</main>
+<nav class="toc" aria-label="On this page"><div class="sec">On this page</div><ul><li class="l2"><a href="#installing-the-toolchain">Installing the toolchain</a></li><li class="l2"><a href="#paths">Paths</a></li><li class="l2"><a href="#processes-and-signals">Processes and signals</a></li><li class="l2"><a href="#tls">TLS</a></li><li class="l2"><a href="#whats-missing">What's missing</a></li></ul></nav>
+</div>
+<script>window.TERN_ROOT="../";</script>
+<script src="../search.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>
