@@ -28,8 +28,8 @@
 <article>
 <h1 id="windows"><a class="anchor" href="#windows" aria-hidden="true">#</a>Windows</h1>
 <p><code>tern build app.tn --target windows</code> makes <code>app.exe</code>: one 64-bit file that needs nothing installed, with tasks, the HTTP server and client, TLS, SQLite and subprocesses as on Linux and macOS. This guide covers the toolchain, what to know about paths, processes and signals there, and what is missing.</p>
-<p>You build it from macOS or Linux. The <code>tern</code> command itself doesn't run on Windows yet.</p>
-<blockquote><p>New: the target passes Tern's own tests under <a href="https://www.winehq.org">Wine</a>, but has had little use on real Windows machines so far. Please report what breaks.</p></blockquote>
+<p>You can build it from macOS or Linux, or on Windows itself.</p>
+<blockquote><p>New: Tern's own tests run on Windows Server 2022, but few people have used it there yet. Please report what breaks.</p></blockquote>
 <h2 id="installing-the-toolchain"><a class="anchor" href="#installing-the-toolchain" aria-hidden="true">#</a>Installing the toolchain</h2>
 <p>Tern compiles to C, so it needs a C compiler for Windows: <a href="https://github.com/mstorsjo/llvm-mingw/releases">llvm-mingw</a>. Unpack the archive for your machine (the <code>ucrt</code> one), then put its <code>bin</code> directory on <code>PATH</code> or point <code>LLVM_MINGW_PATH</code> at the directory you unpacked.</p>
 <div class="block code"><button class="copy" aria-label="Copy code">Copy</button><pre><code>export LLVM_MINGW_PATH=$HOME/llvm-mingw
@@ -37,6 +37,10 @@ tern build app.tn --target windows -o app.exe
 tern run app.tn --target windows<span class="c">              # through Wine, if it's installed</span>
 tern build lib.tn --shared --target windows<span class="c">   # a DLL and its C header</span></code></pre></div>
 <p><code>import tls</code> and <code>import sqlite</code> each compile a pinned library (aws-lc, SQLite) into the build cache the first time, which needs the network and takes from a few seconds to a minute.</p>
+<h2 id="tern-on-windows"><a class="anchor" href="#tern-on-windows" aria-hidden="true">#</a>Tern on Windows</h2>
+<p>The <code>tern</code> command runs on Windows too: <code>run</code>, <code>build</code>, <code>test</code>, <code>check</code>, <code>fmt</code>, <code>new</code>, <code>get</code>, <code>repl</code> and the language server. There is no installer yet. Build <code>tern.exe</code> on another machine, in a checkout of Tern, and copy that checkout over with <code>tern.exe</code> in its <code>bin</code> directory:</p>
+<div class="block code"><button class="copy" aria-label="Copy code">Copy</button><pre><code>tern build compiler/main.tn --target windows -o bin/tern.exe</code></pre></div>
+<p>It needs llvm-mingw there as well (the <code>ucrt-x86_64.zip</code> archive), and <a href="https://git-scm.com/downloads/win">Git</a> for <code>tern get</code> and <code>import tls</code>. There <code>native</code> and <code>windows</code> are the same target, and the build cache is in <code>%LOCALAPPDATA%\tern\cache</code>. Source files may have either kind of line ending; <code>tern fmt</code> writes <code>\n</code>.</p>
 <p>Programs need Windows 10 or later on x86-64 (on Arm, Windows runs them through its emulation).</p>
 <h2 id="paths"><a class="anchor" href="#paths" aria-hidden="true">#</a>Paths</h2>
 <p>Every function takes <code>/</code> and <code>\</code>, and gives back <code>/</code>: <code>fs.temp_dir</code>, <code>os.cwd</code> and the like return <code>C:/Users/...</code>. Windows' own calls accept that. The <a href="../std/path.html">path</a> module knows drives and network shares:</p>
@@ -56,12 +60,12 @@ tern build lib.tn --shared --target windows<span class="c">   # a DLL and its C 
 <h2 id="tls"><a class="anchor" href="#tls" aria-hidden="true">#</a>TLS</h2>
 <p>Trusted roots come from Windows' certificate store. <code>SSL_CERT_FILE</code> and <code>tls.trust</code> work as <a href="../std/tls.html">elsewhere</a>. aws-lc is built without its assembly here, so bulk encryption is several times slower than on Linux; put a proxy in front of a busy HTTPS server.</p>
 <h2 id="whats-missing"><a class="anchor" href="#whats-missing" aria-hidden="true">#</a>What's missing</h2>
-<ul><li><code>tern</code> itself on Windows, and an Arm64 target.</li><li>Running as a Windows service (<code>os.wait_signal</code> doesn't see the service manager's stop).</li><li><code>pg</code> and <code>redis</code> over a Unix socket: use TCP.</li></ul>
+<ul><li>An installer for <code>tern</code> on Windows, and an Arm64 target.</li><li><code>tern x</code>, the tasks for working on Tern itself, needs a <code>sh</code> on <code>PATH</code> (Git for Windows has one).</li><li>Running as a Windows service (<code>os.wait_signal</code> doesn't see the service manager's stop).</li><li><code>pg</code> and <code>redis</code> over a Unix socket: use TCP.</li></ul>
 </article>
 <div class="pn"><a class="prev" href="../guides/mobile.html"><span>Previous</span>iOS and Android</a><a class="next" href="../guides/cookbook.html"><span>Next</span>Cookbook</a></div>
 <footer>Source: <code>docs/guides/windows.md</code>. Every example on this page is compiled and run by <code>tern x test docs</code>.</footer>
 </main>
-<nav class="toc" aria-label="On this page"><div class="sec">On this page</div><ul><li class="l2"><a href="#installing-the-toolchain">Installing the toolchain</a></li><li class="l2"><a href="#paths">Paths</a></li><li class="l2"><a href="#processes-and-signals">Processes and signals</a></li><li class="l2"><a href="#tls">TLS</a></li><li class="l2"><a href="#whats-missing">What's missing</a></li></ul></nav>
+<nav class="toc" aria-label="On this page"><div class="sec">On this page</div><ul><li class="l2"><a href="#installing-the-toolchain">Installing the toolchain</a></li><li class="l2"><a href="#tern-on-windows">Tern on Windows</a></li><li class="l2"><a href="#paths">Paths</a></li><li class="l2"><a href="#processes-and-signals">Processes and signals</a></li><li class="l2"><a href="#tls">TLS</a></li><li class="l2"><a href="#whats-missing">What's missing</a></li></ul></nav>
 </div>
 <script>window.TERN_ROOT="../";</script>
 <script src="../search.js"></script>
